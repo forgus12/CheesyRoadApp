@@ -1,0 +1,45 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/audio/game_music.mp3",
+      "sha1": "8d3481731bd3ab3b87214131da380d5b6de47e1f"
+    },
+    {
+      "path": "assets/audio/lose_trap.wav",
+      "sha1": "329761589be97f528cc79c15cdf42c75f3db4ac9"
+    },
+    {
+      "path": "assets/audio/menu_music.mp3",
+      "sha1": "ed683f3de19eddab16288f47e5b3c0d0bf77d930"
+    },
+    {
+      "path": "assets/audio/step_jump.wav",
+      "sha1": "e3e32385ef92324e7d99d9e7bac79c76bd02783c"
+    },
+    {
+      "path": "assets/audio/ui_click.wav",
+      "sha1": "0a651393e062245e7589a7307c702c333e4c0de3"
+    },
+    {
+      "path": "assets/audio/wheel_spin.wav",
+      "sha1": "1fc258394002b25b2344a5ac6d91f13c5cab0713"
+    },
+    {
+      "path": "assets/audio/win_collect.wav",
+      "sha1": "65d8f1997a3f2d484c9841950ecff091a186c309"
+    },
+    {
+      "path": "assets/fonts/Belanosima-Bold.ttf",
+      "sha1": "fb0859ba86c1202f1b6d65f1184a01d65d4e6412"
+    },
+    {
+      "path": "assets/fonts/Belanosima-Regular.ttf",
+      "sha1": "a0cb92f12961f61636c6406cf452c5ba24cb4195"
+    },
+    {
+      "path": "assets/fonts/Belanosima-SemiBold.ttf",
+      "sha1": "5975e278697fdfb41d39ee3011f7be6c5e621269"
+    }
+  ]
+}

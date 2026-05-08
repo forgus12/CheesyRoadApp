@@ -1,0 +1,101 @@
+import { StyleSheet } from 'react-native';
+
+export const shopScreenStyles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+  },
+  header: {
+    height: 72,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    marginTop: 4,
+  },
+  backButton: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    borderWidth: 2,
+    borderColor: '#84D5FF',
+    backgroundColor: '#2C86C8',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  backButtonText: {
+    color: '#FFFFFF',
+    fontSize: 40,
+    lineHeight: 40,
+    fontFamily: 'Belanosima-Regular',
+    marginTop: -4,
+    marginLeft: -3,
+  },
+  backButtonPlaceholder: {
+    width: 46,
+    height: 46,
+  },
+  headerTitle: {
+    color: '#F3F8FF',
+    fontSize: 30,
+    lineHeight: 32,
+    letterSpacing: 0.8,
+    fontFamily: 'Belanosima-Regular',
+    textShadowColor: 'rgba(19, 63, 112, 0.6)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 1,
+  },
+  shopShell: {
+    flex: 1,
+    marginHorizontal: 14,
+    marginBottom: 12,
+    borderRadius: 34,
+    borderWidth: 2,
+    borderColor: 'rgba(88, 186, 238, 0.72)',
+    backgroundColor: 'rgba(15, 104, 154, 0.82)',
+    overflow: 'hidden',
+    paddingHorizontal: 10,
+    paddingTop: 12,
+  },
+  packsTitle: {
+    color: '#EDEBFF',
+    fontFamily: 'Belanosima-Regular',
+    textAlign: 'center',
+    fontSize: 44,
+    lineHeight: 46,
+    letterSpacing: 1,
+    textShadowColor: 'rgba(19, 63, 112, 0.45)',
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 1,
+  },
+  titleDivider: {
+    height: 2,
+    marginTop: 6,
+    marginBottom: 10,
+    marginHorizontal: 10,
+    backgroundColor: 'rgba(143, 216, 255, 0.35)',
+  },
+  packsScroll: {
+    flex: 1,
+  },
+  packsContent: {
+    paddingBottom: 14,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 8,
+    marginBottom: 10,
+  },
+  gridPackImage: {
+    width: 156,
+    height: 182,
+  },
+  megaPackImage: {
+    width: '100%',
+    height: 112,
+  },
+});
