@@ -9,6 +9,8 @@ import {
   Text,
   View,
 } from 'react-native';
+import { PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from '../config/legal';
+import { CloseButton } from './CloseButton';
 
 export type GameSettings = {
   sound: number; // 0..1
@@ -99,8 +101,8 @@ export function SettingsModal({
   value,
   onChange,
   onClose,
-  privacyUrl = 'https://example.com/privacy',
-  termsUrl = 'https://example.com/terms',
+  privacyUrl = PRIVACY_POLICY_URL,
+  termsUrl = TERMS_OF_USE_URL,
 }: SettingsModalProps) {
   const openUrl = async (url: string) => {
     try {
@@ -116,9 +118,7 @@ export function SettingsModal({
         <Pressable style={styles.modalCard} onPress={event => event.stopPropagation()}>
           <View style={styles.header}>
             <Text style={styles.headerTitle}>SETTINGS</Text>
-            <Pressable style={styles.closeButton} onPress={onClose} hitSlop={10}>
-              <Text style={styles.closeButtonText}>✕</Text>
-            </Pressable>
+            <CloseButton style={styles.closeButton} onPress={onClose} hitSlop={10} />
           </View>
 
           <View style={styles.sectionCard}>
@@ -209,23 +209,8 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     position: 'absolute',
-    right: 10,
-    top: 8,
-    width: 28,
-    height: 28,
-    borderRadius: 7,
-    backgroundColor: '#E45B4B',
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.55)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  closeButtonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    lineHeight: 18,
-    fontFamily: 'Belanosima-Regular',
-    marginTop: -1,
+    right: 8,
+    top: 6,
   },
   sectionCard: {
     borderRadius: 16,

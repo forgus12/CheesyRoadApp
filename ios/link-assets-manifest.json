@@ -6,8 +6,8 @@
       "sha1": "8d3481731bd3ab3b87214131da380d5b6de47e1f"
     },
     {
-      "path": "assets/audio/lose_trap.wav",
-      "sha1": "329761589be97f528cc79c15cdf42c75f3db4ac9"
+      "path": "assets/audio/lose_trap.mp3",
+      "sha1": "4c7a3e0c5df4d52d3e97553ec132761a7d409bf3"
     },
     {
       "path": "assets/audio/menu_music.mp3",
@@ -26,8 +26,12 @@
       "sha1": "1fc258394002b25b2344a5ac6d91f13c5cab0713"
     },
     {
-      "path": "assets/audio/win_collect.wav",
+      "path": "assets/audio/win_collect_old.wav",
       "sha1": "65d8f1997a3f2d484c9841950ecff091a186c309"
+    },
+    {
+      "path": "assets/audio/win_collect.mp3",
+      "sha1": "db21a91ac6a4e4939566687364210d0146d3766f"
     },
     {
       "path": "assets/fonts/Belanosima-Bold.ttf",

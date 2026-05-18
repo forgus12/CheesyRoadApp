@@ -27,8 +27,8 @@ const MUSIC_TRACK_FILES: Record<MusicMode, string> = {
 const EFFECT_FILES: Record<SoundEffectId, string> = {
   uiClick: 'ui_click.wav',
   step: 'step_jump.wav',
-  win: 'win_collect.wav',
-  lose: 'lose_trap.wav',
+  win: 'win_collect.mp3',
+  lose: 'lose_trap.mp3',
   wheelSpin: 'wheel_spin.wav',
 };
 

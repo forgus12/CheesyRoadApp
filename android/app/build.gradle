@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.cheesy.road.mouseluck"
+    namespace "com.cheesyroad.mouse.luck"
     defaultConfig {
-        applicationId "com.cheesy.road.mouseluck"
+        applicationId "com.cheesyroad.mouse.luck"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

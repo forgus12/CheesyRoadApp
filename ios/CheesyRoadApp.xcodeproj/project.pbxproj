@@ -10,18 +10,19 @@
 		1217294135244A32852B6194 /* wheel_spin.wav in Resources */ = {isa = PBXBuildFile; fileRef = 512D7364246F4346BC731C19 /* wheel_spin.wav */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		250F69A9CC5F84CE715C0684 /* libPods-CheesyRoadApp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F53BF97CA4870A911B1CBEAD /* libPods-CheesyRoadApp.a */; };
-		3A49FD949B984989B8C99249 /* lose_trap.wav in Resources */ = {isa = PBXBuildFile; fileRef = 171E6FBB035B4FFCB6932C2D /* lose_trap.wav */; };
 		69303B697AFB4794911024EC /* Belanosima-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B28EE276572644C391EEFC4F /* Belanosima-Regular.ttf */; };
 		6DB332B09E4B4AC39C7936DB /* step_jump.wav in Resources */ = {isa = PBXBuildFile; fileRef = 3739CEB2979A4C338C7FD2A4 /* step_jump.wav */; };
 		6F91928043984069A74936E1 /* game_music.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 73055D1466F6416E88223AAC /* game_music.mp3 */; };
 		751B9BE84ED1470995706461 /* Belanosima-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 696920E2C7CD4796BCA7910B /* Belanosima-SemiBold.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		9E18133A3A5542F99A39717D /* win_collect.wav in Resources */ = {isa = PBXBuildFile; fileRef = 7ABDFCA59AF949108B67A1A4 /* win_collect.wav */; };
 		9EB62B06C8FF454396F6C14E /* menu_music.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8EEB5F8CF6DE464F8B5B3780 /* menu_music.mp3 */; };
 		A087722CB7054233ADFC823A /* ui_click.wav in Resources */ = {isa = PBXBuildFile; fileRef = CFE45B55EC8749A4B09A1ED0 /* ui_click.wav */; };
 		E16A4F415E164E919BCAE0F6 /* Belanosima-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68E6FB9A3374400D9CF91C68 /* Belanosima-Bold.ttf */; };
 		FE0311E15668AC610963A44F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		1F9121391DD24911AEA809ED /* win_collect.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 6ABA42DA0EC84147B2F2C22B /* win_collect.mp3 */; };
+		0A4B459D69A2478D9BFDE0B8 /* lose_trap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = D181193E606747F0A69C0DAF /* lose_trap.mp3 */; };
+		4A31B1DF0396472AB645D348 /* win_collect_old.wav in Resources */ = {isa = PBXBuildFile; fileRef = F29A814BE1754C4FBAF8B883 /* win_collect_old.wav */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,7 +30,6 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = CheesyRoadApp/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = CheesyRoadApp/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = CheesyRoadApp/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		171E6FBB035B4FFCB6932C2D /* lose_trap.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = lose_trap.wav; path = ../assets/audio/lose_trap.wav; sourceTree = "<group>"; };
 		3739CEB2979A4C338C7FD2A4 /* step_jump.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = step_jump.wav; path = ../assets/audio/step_jump.wav; sourceTree = "<group>"; };
 		512D7364246F4346BC731C19 /* wheel_spin.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = wheel_spin.wav; path = ../assets/audio/wheel_spin.wav; sourceTree = "<group>"; };
 		55BADB8699E9D7014512A971 /* Pods-CheesyRoadApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CheesyRoadApp.release.xcconfig"; path = "Target Support Files/Pods-CheesyRoadApp/Pods-CheesyRoadApp.release.xcconfig"; sourceTree = "<group>"; };
@@ -37,7 +37,6 @@
 		696920E2C7CD4796BCA7910B /* Belanosima-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Belanosima-SemiBold.ttf"; path = "../assets/fonts/Belanosima-SemiBold.ttf"; sourceTree = "<group>"; };
 		73055D1466F6416E88223AAC /* game_music.mp3 */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = game_music.mp3; path = ../assets/audio/game_music.mp3; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = CheesyRoadApp/AppDelegate.swift; sourceTree = "<group>"; };
-		7ABDFCA59AF949108B67A1A4 /* win_collect.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = win_collect.wav; path = ../assets/audio/win_collect.wav; sourceTree = "<group>"; };
 		80A1894E2000B1EF034C7DB9 /* Pods-CheesyRoadApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CheesyRoadApp.debug.xcconfig"; path = "Target Support Files/Pods-CheesyRoadApp/Pods-CheesyRoadApp.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = CheesyRoadApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8EEB5F8CF6DE464F8B5B3780 /* menu_music.mp3 */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = menu_music.mp3; path = ../assets/audio/menu_music.mp3; sourceTree = "<group>"; };
@@ -45,6 +44,9 @@
 		CFE45B55EC8749A4B09A1ED0 /* ui_click.wav */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = ui_click.wav; path = ../assets/audio/ui_click.wav; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F53BF97CA4870A911B1CBEAD /* libPods-CheesyRoadApp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-CheesyRoadApp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6ABA42DA0EC84147B2F2C22B /* win_collect.mp3 */ = {isa = PBXFileReference; name = "win_collect.mp3"; path = "../assets/audio/win_collect.mp3"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		D181193E606747F0A69C0DAF /* lose_trap.mp3 */ = {isa = PBXFileReference; name = "lose_trap.mp3"; path = "../assets/audio/lose_trap.mp3"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F29A814BE1754C4FBAF8B883 /* win_collect_old.wav */ = {isa = PBXFileReference; name = "win_collect_old.wav"; path = "../assets/audio/win_collect_old.wav"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -119,10 +121,11 @@
 				73055D1466F6416E88223AAC /* game_music.mp3 */,
 				8EEB5F8CF6DE464F8B5B3780 /* menu_music.mp3 */,
 				CFE45B55EC8749A4B09A1ED0 /* ui_click.wav */,
-				7ABDFCA59AF949108B67A1A4 /* win_collect.wav */,
-				171E6FBB035B4FFCB6932C2D /* lose_trap.wav */,
 				3739CEB2979A4C338C7FD2A4 /* step_jump.wav */,
 				512D7364246F4346BC731C19 /* wheel_spin.wav */,
+				6ABA42DA0EC84147B2F2C22B /* win_collect.mp3 */,
+				D181193E606747F0A69C0DAF /* lose_trap.mp3 */,
+				F29A814BE1754C4FBAF8B883 /* win_collect_old.wav */,
 			);
 			name = Resources;
 			path = "";
@@ -206,10 +209,11 @@
 				6F91928043984069A74936E1 /* game_music.mp3 in Resources */,
 				9EB62B06C8FF454396F6C14E /* menu_music.mp3 in Resources */,
 				A087722CB7054233ADFC823A /* ui_click.wav in Resources */,
-				9E18133A3A5542F99A39717D /* win_collect.wav in Resources */,
-				3A49FD949B984989B8C99249 /* lose_trap.wav in Resources */,
 				6DB332B09E4B4AC39C7936DB /* step_jump.wav in Resources */,
 				1217294135244A32852B6194 /* wheel_spin.wav in Resources */,
+				1F9121391DD24911AEA809ED /* win_collect.mp3 in Resources */,
+				0A4B459D69A2478D9BFDE0B8 /* lose_trap.mp3 in Resources */,
+				4A31B1DF0396472AB645D348 /* win_collect_old.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -323,7 +327,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cheesy.road.mouseluck;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheesyroad.mouse.luck;
 				PRODUCT_NAME = CheesyRoadApp;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -353,7 +357,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cheesy.road.mouseluck;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheesyroad.mouse.luck;
 				PRODUCT_NAME = CheesyRoadApp;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;

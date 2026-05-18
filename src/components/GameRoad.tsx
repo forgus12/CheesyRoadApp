@@ -10,7 +10,18 @@ import {
   ROAD_CELL_OVERLAP,
   ROAD_CELL_WIDTH,
 } from '../constants/game';
+import { androidRasterImageProps } from '../utils/androidImageQuality';
 
+/** Неподвижная мышь на дорожке (между прыжками). */
+const RUNNER_IMAGE = require('../../assets/images/game-mouse-runner.png');
+const JUMP_IMAGE = require('../../assets/images/game-mouse-jump.png');
+const DEATH_IMAGE = require('../../assets/images/game-mouse-death.png');
+/** Натуральные пиксели game-mouse-death.png */
+const DEATH_NATURAL_W = 767;
+const DEATH_NATURAL_H = 512;
+const DEATH_DISPLAY_H = 140;
+const DEATH_DISPLAY_W = (DEATH_DISPLAY_H * DEATH_NATURAL_W) / DEATH_NATURAL_H;
+const DEATH_MOUSE_LEFT = 32 + (MOUSE_WIDTH - DEATH_DISPLAY_W) / 2;
 const TRAP_IMAGE_URI =
   require('../../assets/images/generated/ChatGPT_Image_23____._2026__.__14_01_21-Photoroom_2-ffd68489-f2d2-429d-98a2-7e6360102c3a.png');
 const COIN_IMAGE_URI =
@@ -21,6 +32,9 @@ const CHEESE_IMAGE_URI =
 type GameRoadProps = {
   mouseProgress: Animated.Value;
   mouseBounce: Animated.Value;
+  mouseSquash: Animated.Value;
+  /** Спрайт прыжка на время анимации шага */
+  useJumpSprite: boolean;
   isLose: boolean;
   currentStep: number;
   multipliers: number[];
@@ -34,14 +48,21 @@ type GradientMultiplierTextProps = {
 function GradientMultiplierText({ value, textStyle }: GradientMultiplierTextProps) {
   return (
     <MaskedView
-      maskElement={<Text style={[textStyle, styles.gradientMaskText]}>{value}</Text>}
+      style={styles.gradientMultiplierMask}
+      maskElement={
+        <Text numberOfLines={1} style={[textStyle, styles.gradientMaskText]}>
+          {value}
+        </Text>
+      }
     >
       <LinearGradient
         colors={['#FBE8FE', '#CAB6FD']}
         start={{ x: 0, y: 0.5 }}
         end={{ x: 1, y: 0.5 }}
       >
-        <Text style={[textStyle, styles.gradientTextPlaceholder]}>{value}</Text>
+        <Text numberOfLines={1} style={[textStyle, styles.gradientTextPlaceholder]}>
+          {value}
+        </Text>
       </LinearGradient>
     </MaskedView>
   );
@@ -50,6 +71,8 @@ function GradientMultiplierText({ value, textStyle }: GradientMultiplierTextProp
 export function GameRoad({
   mouseProgress,
   mouseBounce,
+  mouseSquash,
+  useJumpSprite,
   isLose,
   currentStep,
   multipliers,
@@ -75,99 +98,117 @@ export function GameRoad({
 
   return (
     <View style={styles.roadWrapper}>
-      <Animated.View
-        style={[
-          styles.roadStrip,
-          {
-            width: roadStripWidth,
-            height: ROAD_CELL_HEIGHT,
-            transform: [
-              {
-                translateX: Animated.multiply(mouseProgress, -travelDistance),
-              },
-            ],
-          },
-        ]}
-      >
-        {Array.from({ length: roadCellCount }).map((_, index) => (
-          <View
-            key={`road-cell-${index}`}
-            style={[
-              styles.roadCellWrapper,
-              index === 0 ? styles.firstRoadCell : styles.nextRoadCell,
-              { width: ROAD_CELL_WIDTH, height: ROAD_CELL_HEIGHT },
-            ]}
-          >
-            <Image
-              source={
-                index === 0
-                  ? require('../../assets/images/game-road-tile-start.png')
-                  : require('../../assets/images/game-road-tile.png')
-              }
-              style={styles.roadCell}
-              resizeMode="contain"
-            />
-            {index > 0 && index < roadCellCount - 1 ? (
+      <View style={styles.roadClipper} pointerEvents="box-none">
+        <Animated.View
+          style={[
+            styles.roadStrip,
+            {
+              width: roadStripWidth,
+              height: ROAD_CELL_HEIGHT,
+              transform: [
+                {
+                  translateX: Animated.multiply(mouseProgress, -travelDistance),
+                },
+              ],
+            },
+          ]}
+        >
+          {Array.from({ length: roadCellCount }).map((_, index) => (
+            <View
+              key={`road-cell-${index}`}
+              style={[
+                styles.roadCellWrapper,
+                index === 0 ? styles.firstRoadCell : styles.nextRoadCell,
+                { width: ROAD_CELL_WIDTH, height: ROAD_CELL_HEIGHT },
+              ]}
+            >
               <Image
-                source={index < currentStep ? COIN_IMAGE_URI : TRAP_IMAGE_URI}
-                style={index < currentStep ? styles.cellCoinImage : styles.cellTrapImage}
+                source={
+                  index === 0
+                    ? require('../../assets/images/game-road-tile-start.png')
+                    : require('../../assets/images/game-road-tile.png')
+                }
+                style={styles.roadCell}
                 resizeMode="contain"
               />
-            ) : null}
-            {index === roadCellCount - 1 ? (
-              <Image source={CHEESE_IMAGE_URI} style={styles.cellCheeseImage} resizeMode="contain" />
-            ) : null}
-          </View>
-        ))}
-      </Animated.View>
-
-      <Animated.View
-        pointerEvents="none"
-        style={[
-          styles.multiplierStrip,
-          {
-            width: roadStripWidth,
-            transform: [
-              {
-                translateX: Animated.multiply(mouseProgress, -travelDistance),
-              },
-            ],
-          },
-        ]}
-      >
-        {multipliers.map((_, index) => (
-          <View
-            key={`multiplier-${index}`}
-            style={[
-              styles.multiplierCell,
-              index === 0 ? styles.firstRoadCell : styles.nextRoadCell,
-              { width: ROAD_CELL_WIDTH },
-            ]}
-          >
-            {index > 0 ? (
-              <View style={index === currentStep ? styles.hiddenMultiplierText : undefined}>
-                <GradientMultiplierText
-                  value={getMultiplierTextByStep(index)}
-                  textStyle={styles.multiplierText}
+              {index > 0 && index < roadCellCount - 1 ? (
+                <Image
+                  source={index < currentStep ? COIN_IMAGE_URI : TRAP_IMAGE_URI}
+                  style={index < currentStep ? styles.cellCoinImage : styles.cellTrapImage}
+                  resizeMode="contain"
                 />
-              </View>
-            ) : null}
-          </View>
-        ))}
-      </Animated.View>
+              ) : null}
+              {index === roadCellCount - 1 ? (
+                <Image source={CHEESE_IMAGE_URI} style={styles.cellCheeseImage} resizeMode="contain" />
+              ) : null}
+            </View>
+          ))}
+        </Animated.View>
 
-      <Animated.Image
-        source={require('../../assets/images/game-mouse-runner.png')}
-        style={[
-          styles.runnerMouse,
-          {
-            width: MOUSE_WIDTH,
-            height: MOUSE_HEIGHT,
-            transform: [{ translateY: mouseBounce }],
-          },
-        ]}
-        resizeMode="contain"
-      />
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.multiplierStrip,
+            {
+              width: roadStripWidth,
+              transform: [
+                {
+                  translateX: Animated.multiply(mouseProgress, -travelDistance),
+                },
+              ],
+            },
+          ]}
+        >
+          {multipliers.map((_, index) => (
+            <View
+              key={`multiplier-${index}`}
+              style={[
+                styles.multiplierCell,
+                index === 0 ? styles.firstRoadCell : styles.nextRoadCell,
+                { width: ROAD_CELL_WIDTH },
+              ]}
+            >
+              {index > 0 ? (
+                <View style={index === currentStep ? styles.hiddenMultiplierText : undefined}>
+                  <GradientMultiplierText
+                    value={getMultiplierTextByStep(index)}
+                    textStyle={styles.multiplierText}
+                  />
+                </View>
+              ) : null}
+            </View>
+          ))}
+        </Animated.View>
+      </View>
+
+      {isLose ? (
+        <Image
+          source={DEATH_IMAGE}
+          style={[
+            styles.deathMouse,
+            {
+              width: DEATH_DISPLAY_W,
+              height: DEATH_DISPLAY_H,
+            },
+          ]}
+          resizeMode="contain"
+          {...androidRasterImageProps}
+        />
+      ) : (
+        <Animated.Image
+          source={useJumpSprite ? JUMP_IMAGE : RUNNER_IMAGE}
+          style={[
+            styles.runnerMouse,
+            {
+              width: MOUSE_WIDTH,
+              height: MOUSE_HEIGHT,
+              transform: [{ translateY: mouseBounce }, { scaleY: mouseSquash }],
+            },
+          ]}
+          resizeMode="contain"
+          {...androidRasterImageProps}
+        />
+      )}
 
       {currentStep > 0 ? (
         <View pointerEvents="none" style={styles.activeMultiplierWrapper}>
@@ -178,13 +219,6 @@ export function GameRoad({
         </View>
       ) : null}
 
-      {isLose ? (
-        <Animated.Image
-          source={require('../../assets/images/game-trap-anvil.png')}
-          style={styles.trapImage}
-          resizeMode="contain"
-        />
-      ) : null}
     </View>
   );
 }
@@ -196,6 +230,9 @@ const styles = StyleSheet.create({
     minHeight: 248,
     alignItems: 'flex-start',
     justifyContent: 'center',
+  },
+  roadClipper: {
+    ...StyleSheet.absoluteFill,
     overflow: 'hidden',
   },
   roadStrip: {
@@ -231,7 +268,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   multiplierText: {
-    width: 44,
     fontSize: 14,
     fontWeight: '700',
     textAlign: 'center',
@@ -247,15 +283,20 @@ const styles = StyleSheet.create({
     left: 32,
     bottom: 102,
   },
+  deathMouse: {
+    position: 'absolute',
+    left: DEATH_MOUSE_LEFT,
+    bottom: 72,
+  },
   activeMultiplierWrapper: {
     position: 'absolute',
-    left: 30,
-    bottom: 225,
-    width: 136,
+    left: 32,
+    width: MOUSE_WIDTH,
+    bottom: 270,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   activeMultiplierText: {
-    width: 52,
     fontSize: 18,
     fontWeight: '800',
     textAlign: 'center',
@@ -263,19 +304,15 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 3,
   },
+  gradientMultiplierMask: {
+    flexShrink: 0,
+    alignSelf: 'center',
+  },
   gradientMaskText: {
     color: '#000000',
   },
   gradientTextPlaceholder: {
     opacity: 0,
-  },
-  trapImage: {
-    position: 'absolute',
-    left: 40,
-    bottom: 162,
-    width: 106,
-    height: 106,
-    opacity: 0.95,
   },
   cellTrapImage: {
     position: 'absolute',

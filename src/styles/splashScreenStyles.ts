@@ -6,33 +6,62 @@ export const splashScreenStyles = StyleSheet.create({
   },
   splashContainer: {
     flex: 1,
+    alignItems: 'stretch',
+  },
+  /** Большие экраны: как до адаптива */
+  splashLayoutLarge: {
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 18,
     paddingTop: 14,
-    paddingBottom: 24,
+    paddingBottom: 28,
+  },
+  /** Маленькие экраны */
+  splashLayoutCompact: {
+    paddingTop: 8,
+    paddingBottom: 12,
   },
   splashTop: {
     alignItems: 'center',
     width: '100%',
+    flexShrink: 0,
+    paddingHorizontal: 18,
   },
   splashLogo: {
     width: '100%',
-    maxWidth: 300,
-    height: 170,
+    maxWidth: 450,
+    aspectRatio: 300 / 170,
   },
   splashCenter: {
     position: 'relative',
     alignItems: 'center',
     width: '100%',
+  },
+  splashCenterLarge: {
+    flex: 1,
+    minHeight: 0,
     marginTop: -24,
-    paddingBottom: 54,
+    paddingBottom: 40,
+    justifyContent: 'center',
   },
-  mouseImage: {
-    width: 497,
-    height: 448,
-    marginBottom: 8,
+  splashCenterCompact: {
+    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
+    justifyContent: 'center',
+    marginTop: 0,
+    paddingBottom: 38,
   },
+  mouseBleedWrap: {
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  mouseClip: {
+    width: '100%',
+    overflow: 'hidden',
+    justifyContent: 'flex-end',
+  },
+  mouseImage: {},
   startButtonWrapper: {
     position: 'absolute',
     bottom: 0,
@@ -40,22 +69,25 @@ export const splashScreenStyles = StyleSheet.create({
     right: 0,
     alignItems: 'center',
   },
-  startButtonImage: {
-    width: '100%',
-    maxWidth: 380,
-    height: 108,
-  },
   splashBottom: {
     alignItems: 'center',
     width: '100%',
+    flexShrink: 0,
+    paddingBottom: 4,
+    paddingHorizontal: 18,
+  },
+  splashBottomLarge: {
     marginTop: 8,
+  },
+  splashBottomCompact: {
+    marginTop: 4,
   },
   disclaimerText: {
     color: '#D9E6F5',
     textAlign: 'center',
     fontFamily: 'Belanosima-Regular',
     fontSize: 20,
-    lineHeight: 20,
+    lineHeight: 26,
     fontWeight: '400',
     letterSpacing: 0,
     textShadowColor: 'rgba(0, 0, 0, 0.3)',

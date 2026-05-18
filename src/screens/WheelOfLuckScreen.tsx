@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Image, ImageBackground, Modal, Pressable, Text, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ModalScreenHeader } from '../components/ModalScreenHeader';
+import { splashUnderlayForTheme } from '../constants/splashSurface';
 import { wheelOfLuckScreenStyles as styles } from '../styles/wheelOfLuckScreenStyles';
+import { androidRasterImageProps } from '../utils/androidImageQuality';
 import { gameAudio } from '../services/gameAudio';
 
 const COOLDOWN_MS = 12 * 60 * 60 * 1000;
@@ -27,6 +30,7 @@ type WheelOfLuckScreenProps = {
   visible: boolean;
   onClose: () => void;
   onReward: (coins: number) => void;
+  isDarkMode?: boolean;
 };
 
 const parseRewardCoins = (rewardLabel: string): number => {
@@ -38,8 +42,7 @@ const parseRewardCoins = (rewardLabel: string): number => {
   return Number.isFinite(numericReward) ? numericReward : 0;
 };
 
-export function WheelOfLuckScreen({ visible, onClose, onReward }: WheelOfLuckScreenProps) {
-  const insets = useSafeAreaInsets();
+export function WheelOfLuckScreen({ visible, onClose, onReward, isDarkMode = false }: WheelOfLuckScreenProps) {
   const wheelRotate = useRef(new Animated.Value(0)).current;
   const accumulatedRotation = useRef(0);
   const spinFailSafeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -166,27 +169,25 @@ export function WheelOfLuckScreen({ visible, onClose, onReward }: WheelOfLuckScr
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}>
       <ImageBackground
-        source={require('../../assets/images/splash-bg-light.png')}
-        style={styles.background}
+        source={
+          isDarkMode
+            ? require('../../assets/images/splash-bg-dark.png')
+            : require('../../assets/images/splash-bg-light.png')
+        }
+        style={[styles.background, { backgroundColor: splashUnderlayForTheme(Boolean(isDarkMode)) }]}
         resizeMode="cover"
+        {...androidRasterImageProps}
       >
         <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
-          <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
-            <Pressable
-              style={styles.backButton}
-              onPress={() => {
-                gameAudio.playUiClick();
-                gameAudio.stopWheelSpin();
-                onClose();
-              }}
-              accessibilityRole="button"
-              accessibilityLabel="Back"
-            >
-              <Text style={styles.backButtonText}>{'‹'}</Text>
-            </Pressable>
-            <Text style={styles.title}>WHEEL OF LUCK</Text>
-            <View style={styles.backButtonPlaceholder} />
-          </View>
+          <ModalScreenHeader
+            title="WHEEL OF LUCK"
+            onBack={() => {
+              gameAudio.playUiClick();
+              gameAudio.stopWheelSpin();
+              onClose();
+            }}
+            backAccessibilityLabel="Back"
+          />
 
           <View style={styles.body}>
             <View style={styles.wheelArea}>

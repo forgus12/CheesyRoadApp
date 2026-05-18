@@ -13,15 +13,18 @@ export const loadingScreenStyles = StyleSheet.create({
   topContent: {
     alignItems: 'center',
     marginTop: 42,
+    width: '100%',
   },
   logo: {
-    width: 468,
-    height: 183,
+    width: '100%',
+    maxWidth: 468,
+    aspectRatio: 468 / 183,
     marginBottom: 10,
   },
   splashText: {
-    width: 382,
-    height: 97,
+    width: '100%',
+    maxWidth: 382,
+    aspectRatio: 382 / 97,
   },
   bottomContent: {
     alignItems: 'center',

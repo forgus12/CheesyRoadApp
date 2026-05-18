@@ -1,10 +1,14 @@
-import { Image, ImageBackground, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, ImageBackground, Modal, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ModalScreenHeader } from '../components/ModalScreenHeader';
+import { splashUnderlayForTheme } from '../constants/splashSurface';
 import { leaderboardScreenStyles as styles } from '../styles/leaderboardScreenStyles';
+import { androidRasterImageProps } from '../utils/androidImageQuality';
 
 type LeaderboardScreenProps = {
   visible: boolean;
   onClose: () => void;
+  isDarkMode?: boolean;
 };
 
 type LeaderboardEntry = {
@@ -29,22 +33,65 @@ const topLeaderboard: LeaderboardEntry[] = [
   { id: '3', name: 'NeonFalcon', amount: '$ 80,000', rankLabel: '3', trophyType: 'bronze' },
 ];
 
-const lowerLeaderboard: LeaderboardEntry[] = [
-  { id: '4', name: 'CrimsonOrbit', amount: '$ 10,000', rankLabel: '#4', trophyType: 'bronze' },
-  { id: '5', name: 'HexaNova', amount: '$ 9,000', rankLabel: '#5', trophyType: 'bronze' },
-  { id: '6', name: 'SilentRift', amount: '$ 8,000', rankLabel: '#6', trophyType: 'bronze' },
-  { id: '7', name: 'TurboMantis', amount: '$ 7,000', rankLabel: '#7', trophyType: 'bronze' },
-  { id: '8', name: 'EchoBlaze', amount: '$ 6,000', rankLabel: '#8', trophyType: 'bronze' },
+const MAX_LEADERBOARD_USERS = 100;
+const lowerLeaderboardNames = [
+  'CrimsonOrbit',
+  'HexaNova',
+  'SilentRift',
+  'TurboMantis',
+  'EchoBlaze',
+  'IronPulse',
+  'PixelWarden',
+  'NovaRacer',
+  'VortexFox',
+  'ShadowSpark',
 ];
+
+const lowerLeaderboard: LeaderboardEntry[] = Array.from(
+  { length: Math.max(MAX_LEADERBOARD_USERS - topLeaderboard.length, 0) },
+  (_, index) => {
+    const rank = topLeaderboard.length + index + 1;
+    const baseName = lowerLeaderboardNames[index % lowerLeaderboardNames.length];
+    const suffix = Math.floor(index / lowerLeaderboardNames.length) + 1;
+    const amountValue = Math.max(100, 10000 - index * 100);
+
+    return {
+      id: String(rank),
+      name: `${baseName}${suffix}`,
+      amount: `$ ${amountValue.toLocaleString()}`,
+      rankLabel: `#${rank}`,
+      trophyType: 'bronze',
+    };
+  },
+);
 
 const youEntry: LeaderboardEntry = {
   id: 'you',
   name: 'You',
   amount: '$ 1,000',
-  rankLabel: '#54',
+  rankLabel: '#0',
   trophyType: 'bronze',
   isYou: true,
 };
+
+const getAmountValue = (amount: string) => Number(amount.replace(/[^0-9]/g, ''));
+const youAmountValue = getAmountValue(youEntry.amount);
+const leaderboardWithoutYou = [...topLeaderboard, ...lowerLeaderboard];
+const betterThanYouCount = leaderboardWithoutYou.filter(
+  entry => getAmountValue(entry.amount) > youAmountValue,
+).length;
+const youRank = Math.min(betterThanYouCount + 1, MAX_LEADERBOARD_USERS);
+const youEntryWithRank: LeaderboardEntry = {
+  ...youEntry,
+  rankLabel: `#${youRank}`,
+};
+const lowerLeaderboardWithYou: LeaderboardEntry[] = lowerLeaderboard.map(entry => {
+  const rank = Number(entry.rankLabel.replace('#', ''));
+  if (rank === youRank) {
+    return youEntryWithRank;
+  }
+  return entry;
+});
 
 const getTrophySource = (trophyType: LeaderboardEntry['trophyType']) => {
   if (trophyType === 'gold') {
@@ -75,27 +122,25 @@ function LeaderboardRow({ item }: { item: LeaderboardEntry }) {
   );
 }
 
-export function LeaderboardScreen({ visible, onClose }: LeaderboardScreenProps) {
+export function LeaderboardScreen({ visible, onClose, isDarkMode = false }: LeaderboardScreenProps) {
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}>
       <ImageBackground
-        source={require('../../assets/images/splash-bg-light.png')}
-        style={styles.background}
+        source={
+          isDarkMode
+            ? require('../../assets/images/splash-bg-dark.png')
+            : require('../../assets/images/splash-bg-light.png')
+        }
+        style={[styles.background, { backgroundColor: splashUnderlayForTheme(Boolean(isDarkMode)) }]}
         resizeMode="cover"
+        {...androidRasterImageProps}
       >
-        <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
-          <View style={styles.header}>
-            <Pressable
-              style={styles.backButton}
-              onPress={onClose}
-              accessibilityRole="button"
-              accessibilityLabel="Back from leaderboard"
-            >
-              <Text style={styles.backButtonText}>{'‹'}</Text>
-            </Pressable>
-            <Text style={styles.headerTitle}>LEADERBOARDS</Text>
-            <View style={styles.backButtonPlaceholder} />
-          </View>
+        <SafeAreaView style={styles.safeArea} edges={['left', 'right', 'bottom']}>
+          <ModalScreenHeader
+            title="LEADERBOARD"
+            onBack={onClose}
+            backAccessibilityLabel="Back from leaderboard"
+          />
 
           <View style={styles.boardShell}>
             <ScrollView
@@ -109,11 +154,9 @@ export function LeaderboardScreen({ visible, onClose }: LeaderboardScreenProps) 
 
               <View style={styles.divider} />
 
-              {lowerLeaderboard.map(entry => (
+              {lowerLeaderboardWithYou.map(entry => (
                 <LeaderboardRow key={entry.id} item={entry} />
               ))}
-
-              <LeaderboardRow item={youEntry} />
             </ScrollView>
           </View>
         </SafeAreaView>
